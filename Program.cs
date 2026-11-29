@@ -35,6 +35,7 @@ namespace PhoneBook
                         FindContact(names, phones);
                         break;
                     case "4":
+                        DeleteContact(names, phones);
                         break;
                     case "0":
                         return;
@@ -116,6 +117,33 @@ namespace PhoneBook
                     {
                         Console.WriteLine("Контакты не найдены.");
                     }
+                    Console.WriteLine("\nНажмите любую клавишу для возврата...");
+                    Console.ReadKey();
+                }
+                static void DeleteContact(List<string> names, List<string> phones)
+                {
+                    Console.Clear();
+                    Console.Write("Введите точное имя контакта для удаления: ");
+                    string nameToDelete = Console.ReadLine()?.Trim();
+
+                    if (string.IsNullOrEmpty(nameToDelete))
+                    {
+                        return;
+                    }
+
+                    int index = names.FindIndex(n => n.Equals(nameToDelete, StringComparison.OrdinalIgnoreCase));
+
+                    if (index != -1)
+                    {
+                        names.RemoveAt(index);
+                        phones.RemoveAt(index);
+                        Console.WriteLine($"Контакт '{nameToDelete}' удален.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Контакт с таким именем не найден.");
+                    }
+
                     Console.WriteLine("\nНажмите любую клавишу для возврата...");
                     Console.ReadKey();
                 }
