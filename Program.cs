@@ -32,6 +32,7 @@ namespace PhoneBook
                         ShowContacts(names, phones);
                         break;
                     case "3":
+                        FindContact(names, phones);
                         break;
                     case "4":
                         break;
@@ -84,6 +85,36 @@ namespace PhoneBook
                         {
                             Console.WriteLine($"{i + 1}. {names[i]} - {phones[i]}");
                         }
+                    }
+                    Console.WriteLine("\nНажмите любую клавишу для возврата...");
+                    Console.ReadKey();
+                }
+                static void FindContact(List<string> names, List<string> phones)
+                {
+                    Console.Clear();
+                    Console.Write("Введите имя для поиска: ");
+                    string searchName = Console.ReadLine()?.Trim().ToLower();
+
+                    if (string.IsNullOrEmpty(searchName))
+                    {
+                        return;
+                    }
+
+                    bool found = false;
+                    Console.WriteLine("\nРезультаты поиска:");
+
+                    for (int i = 0; i < names.Count; i++)
+                    {
+                        if (names[i].ToLower().Contains(searchName))
+                        {
+                            Console.WriteLine($"{names[i]} - {phones[i]}");
+                            found = true;
+                        }
+                    }
+
+                    if (!found)
+                    {
+                        Console.WriteLine("Контакты не найдены.");
                     }
                     Console.WriteLine("\nНажмите любую клавишу для возврата...");
                     Console.ReadKey();
