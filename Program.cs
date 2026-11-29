@@ -26,6 +26,7 @@ namespace PhoneBook
                 switch (choice)
                 {
                     case "1":
+                        AddContact(names, phones);
                         break;
                     case "2":
                         break;
@@ -40,6 +41,34 @@ namespace PhoneBook
                         Console.ReadKey();
                         break;
                 }
+                static void AddContact(List<string> names, List<string> phones)
+        {
+            Console.Clear();
+            Console.Write("Введите имя: ");
+            string name = Console.ReadLine()?.Trim();
+            
+            if (string.IsNullOrEmpty(name))
+            {
+                Console.WriteLine("Имя не может быть пустым.");
+                Console.ReadKey();
+                return;
+            }
+
+            Console.Write("Введите телефон: ");
+            string phone = Console.ReadLine()?.Trim();
+
+            if (string.IsNullOrEmpty(phone))
+            {
+                Console.WriteLine("Телефон не может быть пустым.");
+                Console.ReadKey();
+                return;
+            }
+
+            names.Add(name);
+            phones.Add(phone);
+            Console.WriteLine($"Контакт '{name}' успешно добавлен.");
+            Console.ReadKey();
+        }
             }
         }
     }
