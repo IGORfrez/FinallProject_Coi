@@ -29,6 +29,7 @@ namespace PhoneBook
                         AddContact(names, phones);
                         break;
                     case "2":
+                        ShowContacts(names, phones);
                         break;
                     case "3":
                         break;
@@ -42,33 +43,51 @@ namespace PhoneBook
                         break;
                 }
                 static void AddContact(List<string> names, List<string> phones)
-        {
-            Console.Clear();
-            Console.Write("Введите имя: ");
-            string name = Console.ReadLine()?.Trim();
-            
-            if (string.IsNullOrEmpty(name))
-            {
-                Console.WriteLine("Имя не может быть пустым.");
-                Console.ReadKey();
-                return;
-            }
+                {
+                    Console.Clear();
+                    Console.Write("Введите имя: ");
+                    string name = Console.ReadLine()?.Trim();
 
-            Console.Write("Введите телефон: ");
-            string phone = Console.ReadLine()?.Trim();
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        Console.WriteLine("Имя не может быть пустым.");
+                        Console.ReadKey();
+                        return;
+                    }
 
-            if (string.IsNullOrEmpty(phone))
-            {
-                Console.WriteLine("Телефон не может быть пустым.");
-                Console.ReadKey();
-                return;
-            }
+                    Console.Write("Введите телефон: ");
+                    string phone = Console.ReadLine()?.Trim();
 
-            names.Add(name);
-            phones.Add(phone);
-            Console.WriteLine($"Контакт '{name}' успешно добавлен.");
-            Console.ReadKey();
-        }
+                    if (string.IsNullOrEmpty(phone))
+                    {
+                        Console.WriteLine("Телефон не может быть пустым.");
+                        Console.ReadKey();
+                        return;
+                    }
+
+                    names.Add(name);
+                    phones.Add(phone);
+                    Console.WriteLine($"Контакт '{name}' успешно добавлен.");
+                    Console.ReadKey();
+                }
+                static void ShowContacts(List<string> names, List<string> phones)
+                {
+                    Console.Clear();
+                    if (names.Count == 0)
+                    {
+                        Console.WriteLine("Записная книжка пуста.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Список контактов:");
+                        for (int i = 0; i < names.Count; i++)
+                        {
+                            Console.WriteLine($"{i + 1}. {names[i]} - {phones[i]}");
+                        }
+                    }
+                    Console.WriteLine("\nНажмите любую клавишу для возврата...");
+                    Console.ReadKey();
+                }
             }
         }
     }
